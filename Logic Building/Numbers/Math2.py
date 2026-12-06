@@ -220,7 +220,3 @@ class m:
             print("Entered number is strongNumber.")
         else:
             print("Not Strong number...!")
-
-
-m1 = m()
-m1.strongNumber()
