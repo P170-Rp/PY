@@ -1,0 +1,10 @@
+{
+    "1": {
+        "name": "Pravin Jadhav",
+        "department": "IT",
+        "marks": {
+            "Math": 98,
+            "English": 78
+        }
+    }
+}
