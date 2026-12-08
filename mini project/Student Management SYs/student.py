@@ -2,7 +2,7 @@ import json
 import os
 class Student_management_system:
     def __init__(self):
-        self.file_name = "C:/Users/lenovo/OneDrive/Desktop/python/mini project/studentsys/studentData.json"
+        self.file_name = "C:/Users/lenovo/OneDrive/Desktop/python/mini project/Student Management SYs/Data/studentData.json"
         self.student = {}
 
         self.load_data()
@@ -59,9 +59,9 @@ class Student_management_system:
 
         if roll_no in self.student:
             print("\nStudents Details.")
-            print("Roll number:",self.student[roll_no])
             print("Name:",self.student[roll_no]["name"])
             print("Department", self.student[roll_no]["department"])
+            print("Marks:", self.student[roll_no]["marks"])
         else:
             print("Student Not Found!")
 
@@ -93,20 +93,57 @@ class Student_management_system:
 
         if rollnum in self.student:
             subject  = input("Enter subject name: ")
-            mark = int(input("Enter marks: "))
-            
-            if 0 <= marks <= 100:
-                self.student[rollnum]["marks"][subject] = mark
+            try:
+                mark = int(input("Enter marks: "))  
+                if 0 <= mark <= 100:
+                
+                    if subject not in self.student[rollnum]["marks"]:
 
-                self.save_data()
+                        self.student[rollnum]["marks"][subject] = mark
+                        self.save_data()
 
-                print("\nMaarks Added Successfully!")
-                print(self.student[rollnum])
-            
-            else:
-                 print("Marks must be between 0 and 100.")
+                        print("\nMaarks Added Successfully!")
+                        print(self.student[rollnum])
+                
+                    else:
+                        print("Subject already exists!")
+                else:
+                    print("\nMarks must be between 0 and 100.")
+            except ValueError:
+                print("Enter marks in value! 'Interger Value!'")
         else:
             print("\nStudent Not found")
+
+        
+
+    def update__marks(self):
+        roll = input("Enter Roll Number: ")
+        if roll in self.student:
+            subject = input("\nEnter subject name: ")
+            try:
+
+                mark = int(input("Enter marks: "))
+                
+                if 0<= mark <=100:
+
+                    if subject in self.student[roll]["marks"]:
+
+                        self.student[roll]["marks"][subject] = mark
+
+                        self.save_data()
+
+                        print("\nSuccessfully Marks Updated!", self.student[roll]["marks"])
+
+                    else:
+                        print("\nSubject not found!")
+                else:
+                    print("\nMarks must be between 0 and 100")
+            except ValueError:
+                print("\nEnter Marks in value.!")
+        else:
+            print("\nStudent Not Found!")
+
+
 
 
 

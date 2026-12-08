@@ -4,6 +4,7 @@ class main:
     def main_menu(self):
         s = Student_management_system()
         r = Result()
+
         while True:
             print("\n=======Student Student Management App======")
             print("1. Add Student.")
@@ -11,9 +12,12 @@ class main:
             print("3. Search Student.")
             print("4. Delete Student.")
             print("5. Update Student.")
-            print("6. Add Marks")
-            print("7. Calculate Result.")
-            print("8. Exit")
+            print("6. Add Marks.")
+            print("7. Update Marks.")
+            print("8. Calculate Result.")
+            print("9. Search Result.")
+            print("10. All Results")
+            print("11. Exit")
 
             try:
 
@@ -31,8 +35,14 @@ class main:
                 elif choice == 6:
                     s.add_marks()
                 elif choice == 7:
-                    r.calculate_result()
+                    s.update__marks()
                 elif choice == 8:
+                    r.calculate_result()
+                elif choice == 9:
+                    r.search_Result()
+                elif choice == 10:
+                    r.all_results()
+                elif choice == 11:
                     print("Exiting....!")
                     break
                 else:
