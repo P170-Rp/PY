@@ -1,29 +1,10 @@
-from student import Student_management_system
 import json, os
+
 class Result:
-    def __init__(self):
-        self.s = Student_management_system()
-        self.student_result = {}
-        self.file_name = "C:/Users/lenovo/OneDrive/Desktop/python/mini project/Student Management SYs/Data/studentResult.json"
-
-        self.load_data()
-
-    def load_data(self):
-        if os.path.exists(self.file_name):
-            try:
-                with open(self.file_name, "r") as file:
-                    self.student_result = json.load(file)
-
-            except json.JSONDecodeError:
-                self.student_result = {}
-
-        else:
-            print("\nfile not exists!")
-
-
-    def save_data(self):
-        with open(self.file_name, "w") as file:
-            json.dump(self.student_result, file, indent=4)
+    def __init__(self, student_manager, fileconfig ):
+        self.f = fileconfig
+        self.s = student_manager
+        self.student_result = self.f.Result_load_data()
 
 
 
@@ -48,8 +29,16 @@ class Result:
             obtained += ma
 
         per = (obtained / total) * 100
-        grade = ""
 
+
+        passed = all(mark >= 35 for mark in marks.values())
+        if passed:
+            result  = "PASS"
+        else:
+            result = "FAIL"
+
+
+        grade = ""
         if per >= 90:
             grade = "A+"
         elif per >= 80:
@@ -69,11 +58,12 @@ class Result:
             "obtained" : obtained,
             "total_marks" : total,
             "percentage" : per,
-            "grade" : grade
+            "grade" : grade,
+            "result" : result
         }
 
         
-        self.save_data()
+        self.f.Result_save_data(self.student_result)
 
         print("\n======= Student Result =======")
         print("Name:", dic[roll]["name"])
@@ -97,7 +87,7 @@ class Result:
 
     def all_results(self):
         if not self.student_result:
-            pritn("Record not found!!!")
+            print("Record not found!!!")
             return
         else:
             for roll, details in self.student_result.items():
@@ -109,3 +99,8 @@ class Result:
                 print("Grade:",details["grade"])
 
         
+    def result_update(self):
+        pass
+
+    def result_delete(self):
+        pass

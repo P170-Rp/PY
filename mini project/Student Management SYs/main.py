@@ -1,9 +1,11 @@
 from student import Student_management_system
 from result import Result
+from fileConfig import FileConfig
 class main:
     def main_menu(self):
-        s = Student_management_system()
-        r = Result()
+        f = FileConfig()
+        s = Student_management_system(f)
+        r = Result(s,f)
 
         while True:
             print("\n=======Student Student Management App======")
@@ -35,7 +37,7 @@ class main:
                 elif choice == 6:
                     s.add_marks()
                 elif choice == 7:
-                    s.update__marks()
+                    s.update_marks()
                 elif choice == 8:
                     r.calculate_result()
                 elif choice == 9:

@@ -1,29 +1,12 @@
 import json
 import os
 class Student_management_system:
-    def __init__(self):
-        self.file_name = "C:/Users/lenovo/OneDrive/Desktop/python/mini project/Student Management SYs/Data/studentData.json"
-        self.student = {}
-
-        self.load_data()
-
-
-    def load_data(self):
-        if os.path.exists(self.file_name):
-            try:
-                with open(self.file_name, "r") as file:
-                    self.student = json.load(file)
-            
-            except json.JSONDecodeError:
-                self.student = {}
-        else:
-            self.save_data()
+    def __init__(self, fileconfig):
+        self.f = fileconfig
+        self.student = self.f.Student_load_data()
 
     def save_data(self):
-        with open(self.file_name, "w") as file:
-            json.dump(self.student, file, indent=4)
-
-
+        self.f.Student_save_Data(self.student)
 
     def add_student(self):
         roll_no  = input("Enter Roll Number: ")
@@ -52,7 +35,7 @@ class Student_management_system:
         for roll, details in self.student.items():
             print("\nRoll Number:", roll)
             print("Name:",details["name"])
-            print("Departmemt:",details["department"])
+            print("Department:",details["department"])
 
     def search_student(self):
         roll_no = input("Enter Roll Number: ")
@@ -83,7 +66,7 @@ class Student_management_system:
             name = input("Enter Name: ")
             department = input("Enter new department: ")
             self.student[roll_no]["name"] = name
-            self.student[roll_no]["departmemt"] = department
+            self.student[roll_no]["department"] = department
             self.save_data()
         else:
             print("Record not found!")
@@ -116,7 +99,7 @@ class Student_management_system:
 
         
 
-    def update__marks(self):
+    def update_marks(self):
         roll = input("Enter Roll Number: ")
         if roll in self.student:
             subject = input("\nEnter subject name: ")
