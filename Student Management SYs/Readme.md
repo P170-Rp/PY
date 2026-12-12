@@ -157,3 +157,7 @@ To receive a `PASS` status, every subject mark must be at least `35`. Any subjec
 - Duplicate roll numbers and duplicate subject names are not allowed.
 - The application prevents marks outside the `0` to `100` range.
 - A result cannot be calculated until the student has at least one recorded mark.
+
+
+
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/p170-rp/py?utm_source=readme&utm_medium=badge)

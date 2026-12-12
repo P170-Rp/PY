@@ -1,12 +1,16 @@
 from student import Student_management_system
 from result import Result
 from fileConfig import FileConfig
+from db import dbconfig
 class main:
     def main_menu(self):
+        d = dbconfig()
         f = FileConfig()
-        s = Student_management_system(f)
-        r = Result(s,f)
-
+        s = Student_management_system(f,d)
+        r = Result(s,f,d)
+        d.set_module(s,r)
+        d.connection()
+        
         while True:
             print("\n=======Student Student Management App======")
             print("1. Add Student.")

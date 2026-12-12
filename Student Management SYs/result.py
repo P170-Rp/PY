@@ -1,7 +1,8 @@
 import json, os
 
 class Result:
-    def __init__(self, student_manager, fileconfig ):
+    def __init__(self, student_manager, fileconfig,db):
+        self.db = db
         self.f = fileconfig
         self.s = student_manager
         self.student_result = self.f.Result_load_data()
@@ -62,8 +63,10 @@ class Result:
             "result" : result
         }
 
-        
+        self.db.insert_result_data(roll_no=roll)
         self.f.Result_save_data(self.student_result)
+        
+        
 
         print("\n======= Student Result =======")
         print("Name:", dic[roll]["name"])
@@ -97,10 +100,3 @@ class Result:
                 print("Total Marks:",details["total_marks"])
                 print("Percentage:",details["percentage"])
                 print("Grade:",details["grade"])
-
-        
-    def result_update(self):
-        pass
-
-    def result_delete(self):
-        pass
