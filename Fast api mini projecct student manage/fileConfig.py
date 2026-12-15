@@ -5,13 +5,11 @@ class FileConfig:
 
     Resultfilepath = os.path.join(
             BASE_DIR,
-            "Data",
             "studentResult.json"
         )
 
     StudentFilePath = os.path.join(
         BASE_DIR,
-        "Data",
         "studentData.json"
     )
 
@@ -23,10 +21,10 @@ class FileConfig:
                     return json.load(file)
 
             except json.JSONDecodeError:
-                print("Error in load Data !!!")
+                return {}
 
         else:
-            print("file not found..! resultData.json")
+            return
 
     @staticmethod
     def Result_save_data(data):

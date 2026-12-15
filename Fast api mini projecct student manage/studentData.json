@@ -1,0 +1,25 @@
+{
+    "1": {
+        "name": "Pravin Jadhav",
+        "department": "IT",
+        "marks": {
+            "Math": 99,
+            "English": 78
+        }
+    },
+    "2": {
+        "name": "Ankita Pravin Jadhav",
+        "department": "IT",
+        "marks": {}
+    },
+    "3": {
+        "name": "Shubham Sachin Jadhav",
+        "department": "IT",
+        "marks": {}
+    },
+    "4": {
+        "name": "Rahul Bhailal Jadhav",
+        "department": "B.Com",
+        "marks": {}
+    }
+}
